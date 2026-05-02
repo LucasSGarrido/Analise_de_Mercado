@@ -1,0 +1,171 @@
+/* ======================================================
+   STYLES.CSS — Observatorio do Emprego Brasil
+   Tema: Cyber Emerald (Dark Mode Executivo)
+   ====================================================== */
+
+/* --- Variaveis --- */
+:root {
+    --bg-primary: #05070A;
+    --bg-card: #0D1117;
+    --accent: #00F5A0;
+    --accent-glow: rgba(0, 245, 160, 0.15);
+    --text-primary: #E6EDF3;
+    --text-muted: #8B949E;
+    --border: #1C2333;
+    --danger: #FF6B6B;
+}
+
+/* --- Reset & Base --- */
+.stApp {
+    background-color: var(--bg-primary) !important;
+}
+
+/* --- Header --- */
+header[data-testid="stHeader"] {
+    background-color: var(--bg-primary) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+/* --- KPI Cards --- */
+.kpi-card {
+    background: linear-gradient(135deg, rgba(13,17,23,0.9), rgba(28,35,51,0.6));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.kpi-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+.kpi-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.3rem;
+}
+.kpi-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+}
+.kpi-danger .kpi-value {
+    color: var(--danger);
+}
+.kpi-positive .kpi-value {
+    color: var(--accent);
+}
+
+/* --- Section Dividers --- */
+.section-divider {
+    border-top: 1px solid var(--border);
+    margin: 1.5rem 0;
+}
+
+/* --- Tabs --- */
+button[data-baseweb="tab"] {
+    color: var(--text-muted) !important;
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    font-size: 0.85rem !important;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.2s ease !important;
+}
+button[data-baseweb="tab"]:hover {
+    color: var(--accent) !important;
+    border-color: var(--border) !important;
+}
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--bg-primary) !important;
+    background-color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    font-weight: 600 !important;
+}
+div[data-baseweb="tab-highlight"] {
+    background-color: transparent !important;
+}
+div[data-baseweb="tab-border"] {
+    background-color: var(--border) !important;
+}
+
+/* --- Inputs --- */
+div[data-baseweb="input"] input,
+div[data-baseweb="select"] > div {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+}
+div[data-baseweb="input"] input:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 1px var(--accent) !important;
+}
+
+/* --- Selectbox dropdown --- */
+ul[data-baseweb="menu"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+}
+li[data-baseweb="menu-item"] {
+    color: var(--text-primary) !important;
+}
+li[data-baseweb="menu-item"]:hover {
+    background-color: rgba(0, 245, 160, 0.1) !important;
+}
+
+/* --- Multiselect tags --- */
+span[data-baseweb="tag"] {
+    background-color: rgba(0, 245, 160, 0.15) !important;
+    color: var(--accent) !important;
+    border: 1px solid var(--accent) !important;
+}
+
+/* --- Sliders --- */
+[data-testid="stSlider"] [data-baseweb="slider"] [role="slider"] {
+    background-color: var(--accent) !important;
+    border-color: var(--accent) !important;
+}
+[data-testid="stSlider"] [data-baseweb="slider"] [data-testid="stThumbValue"] {
+    color: var(--accent) !important;
+}
+[data-testid="stSlider"] div[data-baseweb="slider"] > div > div:nth-child(3) {
+    background-color: var(--accent) !important;
+}
+[data-testid="stSlider"] div[data-baseweb="slider"] > div > div:nth-child(4) {
+    background-color: var(--border) !important;
+}
+[data-testid="stSlider"] div[data-baseweb="slider"] > div > div:first-child {
+    background-color: var(--border) !important;
+}
+
+/* --- Expanders --- */
+details[data-testid="stExpander"] {
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    background-color: rgba(13,17,23,0.6) !important;
+}
+details[data-testid="stExpander"] summary {
+    color: var(--accent) !important;
+    font-weight: 500 !important;
+}
+
+/* --- Dataframes --- */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+}
+
+/* --- Metrics --- */
+[data-testid="stMetric"] {
+    background: linear-gradient(135deg, rgba(13,17,23,0.9), rgba(28,35,51,0.6));
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+}
+[data-testid="stMetricValue"] {
+    color: var(--accent) !important;
+}

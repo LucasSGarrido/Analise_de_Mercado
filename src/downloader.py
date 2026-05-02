@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Configuracoes do FTP
 FTP_HOST = "ftp.mtps.gov.br"
-FTP_DIR_BASE = "/pdet/microdados/NOVO CAGED/MOVIMENTACOES/"
+FTP_DIR_BASE = "pdet/microdados/NOVO CAGED/MOVIMENTACOES/"
 LOCAL_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 
 def baixar_caged():
@@ -21,40 +21,65 @@ def baixar_caged():
     print(f"Destino: {LOCAL_DIR}\n")
 
     try:
-        # Conectar ao FTP
+        # Conectar ao FTP com encoding latin-1 para evitar erros de acentuacao
         ftp = ftplib.FTP(FTP_HOST)
-        ftp.login() # Login anonimo
+        ftp.encoding = "latin-1" 
+        ftp.login() 
+        
+        # Tentar navegar ate a pasta base passo a passo com descoberta
+        def entrar_na_pasta(nome_alvo):
+            arquivos = ftp.nlst()
+            for f in arquivos:
+                if nome_alvo.upper() in f.upper():
+                    ftp.cwd(f)
+                    return True
+            return False
+
+        print(">> Navegando no servidor...")
+        if not entrar_na_pasta("pdet"): print("Erro pdet"); return
+        if not entrar_na_pasta("microdados"): print("Erro microdados"); return
+        if not entrar_na_pasta("NOVO CAGED"): print("Erro NOVO CAGED"); return
         
         for ano in ["2025", "2026"]:
-            dir_ano = f"{FTP_DIR_BASE}{ano}/"
-            print(f">> Acessando pasta do ano {ano}...")
-            
+            print(f">> Entrando no ano {ano}...")
             try:
-                ftp.cwd(dir_ano)
-                arquivos = ftp.nlst()
+                ftp.cwd(ano)
+                meses = [m for m in ftp.nlst() if m.isdigit()] # Pega pastas como '202501'
                 
-                # Filtrar apenas arquivos de movimentacao (.7z ou .txt)
-                arquivos_caged = [f for f in arquivos if "CAGEDMOV" in f.upper()]
-                
-                if not arquivos_caged:
-                    print(f"   [!] Nenhum arquivo encontrado para o ano {ano}.")
+                if not meses:
+                    print(f"   [!] Nenhuma pasta de mes encontrada em {ano}.")
+                    ftp.cwd("..")
                     continue
                 
-                for arq in arquivos_caged:
+                # Vamos baixar apenas o mes mais recente para teste
+                mes_recente = sorted(meses)[-1]
+                print(f"   >> Entrando no mes {mes_recente}...")
+                ftp.cwd(mes_recente)
+                
+                arquivos = ftp.nlst()
+                # Procura o arquivo que contem 'MOV' (Movimentacao)
+                arquivos_caged = [f for f in arquivos if "MOV" in f.upper() and (".7z" in f.lower() or ".txt" in f.lower())]
+                
+                if not arquivos_caged:
+                    print(f"   [!] Arquivo de dados nao encontrado em {mes_recente}.")
+                else:
+                    arq = arquivos_caged[0]
                     local_file = LOCAL_DIR / arq
-                    
-                    # Pular se ja existir
                     if local_file.exists():
-                        print(f"   [-] {arq} ja existe localmente. Pulando.")
-                        continue
-                    
-                    print(f"   [+] Baixando {arq}...", end=" ", flush=True)
-                    with open(local_file, "wb") as f:
-                        ftp.retrbinary(f"RETR {arq}", f.write)
-                    print("Concluido!")
+                        print(f"   [-] {arq} ja existe. Pulando.")
+                    else:
+                        print(f"   [+] Baixando {arq}...", end=" ", flush=True)
+                        with open(local_file, "wb") as f:
+                            ftp.retrbinary(f"RETR {arq}", f.write)
+                        print("Concluido!")
+                
+                ftp.cwd("../..") # Volta para NOVO CAGED
                     
             except Exception as e:
-                print(f"   [!] Erro ao acessar ano {ano}: {e}")
+                print(f"   [!] Erro ao processar ano {ano}: {e}")
+                ftp.cwd("/pdet/microdados/NOVO CAGED/") # Reset de seguranca
+
+
         
         ftp.quit()
         print(f"\n--- Processo Finalizado ---")

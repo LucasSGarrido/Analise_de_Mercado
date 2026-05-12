@@ -2,6 +2,8 @@
 
 Dashboard de alta performance para analise do mercado de trabalho brasileiro utilizando microdados do **Novo CAGED**. Desenvolvido com foco em Data Science, Engenharia de Dados e Forecasting.
 
+https://d3q65lmbdbgw7yh3iywkz7.streamlit.app
+
 ![Status](https://img.shields.io/badge/Status-Concluido-success?style=for-the-badge)
 ![Tech](https://img.shields.io/badge/Tech-Streamlit%20%7C%20Pandas%20%7C%20Prophet%20%7C%20Parquet-blue?style=for-the-badge)
 
